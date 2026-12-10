@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXCHEQUERE — Designer Objects, Full Circle</title>
+<meta name="description" content="Exchequere — designer objects launched through live events and the people who wear and live with them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE7; --bg2:#ECE5D9; --paper:#FBF8F3; --ink:#15130F; --ink2:#2A2620;
+  --muted:#7A7166; --line:#DCD3C4; --brass:#A9824B; --brass2:#C8A66E; --ok:#3F6B4E;
+  --serif:'Poppins',system-ui,sans-serif; --sans:'Poppins',system-ui,-apple-system,sans-serif;
+  --r:2px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.serif{font-family:var(--serif)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.04em}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.3vw,46px);line-height:1.12;letter-spacing:-.03em}
+.h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+em.it{font-style:italic;font-weight:300;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:var(--r);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:all .35s var(--ease);white-space:nowrap}
+.btn-dark{background:var(--ink);color:var(--paper)} .btn-dark:hover{background:var(--brass)}
+.btn-line{border:1px solid var(--ink)} .btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-light{background:var(--paper);color:var(--ink)} .btn-light:hover{background:var(--brass2)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.link:hover{color:var(--brass)}
+
+/* announcement + nav */
+.announce{background:var(--ink);color:#E9E1D3;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px 16px}
+.announce b{color:var(--brass2);font-weight:500}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(244,239,231,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-color:var(--line)}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.nav-l,.nav-r{display:flex;gap:30px;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.nav-r{justify-content:flex-end}
+.nav-l a,.nav-r a{position:relative}
+.nav-l a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink)}
+.logo{font-family:var(--serif);font-size:20px;letter-spacing:.36em;font-weight:600;padding-left:.36em}
+.bag-btn{display:flex;align-items:center;gap:8px}
+.bag-count{min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:10.5px;display:inline-grid;place-items:center;padding:0 6px;letter-spacing:0}
+.burger{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:end;padding-top:56px;padding-bottom:80px}
+.hero .lead{max-width:440px;color:var(--ink2);font-size:16.5px;margin:28px 0 36px}
+.hero-art{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
+.hero-art .tag{position:absolute;left:22px;bottom:22px;background:var(--paper);padding:14px 18px;border-radius:var(--r);display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.25)}
+.hero-art .tag .dot{width:8px;height:8px;border-radius:50%;background:#C2463A;box-shadow:0 0 0 4px rgba(194,70,58,.18);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(194,70,58,0)}}
+.hero-meta{display:flex;gap:44px;margin-top:54px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-meta div b{display:block;font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.hero-meta div span{font-size:12px;color:var(--muted)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marquee-in{display:inline-flex;gap:56px;animation:mq 38s linear infinite;font-size:19px;font-style:italic;font-weight:300;color:var(--ink2)}
+.marquee-in span::after{content:"✦";font-style:normal;color:var(--brass);margin-left:56px;font-size:16px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section.block{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:52px}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
+.card{display:block;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:var(--bg2)}
+.pimg{width:100%;height:100%;object-fit:cover;display:block;background:var(--bg2);transition:transform 1.1s var(--ease)}
+.card:hover .ph .pimg{transform:scale(1.05)}
+.split .art .pimg,.hero-art .pimg{position:absolute;inset:0}
+.hero-art .pimg{animation:kb 18s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.06)}}
+.card .badge{position:absolute;top:14px;left:14px;background:var(--paper);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;font-weight:500}
+.card .quick{position:absolute;left:14px;right:14px;bottom:14px;opacity:0;transform:translateY(10px);transition:all .4s var(--ease)}
+.card:hover .quick{opacity:1;transform:none}
+.card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.card .nm{font-size:15px;font-weight:500;line-height:1.3}
+.card .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.card .pr{font-size:14px;white-space:nowrap}
+.swatches{display:flex;gap:6px;margin-top:10px}
+.sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.stars{color:var(--brass);letter-spacing:2px;font-size:12px}
+.stars .off{color:#CFC5B4}
+
+/* split sections */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:620px}
+.split .art{position:relative;overflow:hidden}
+.split .copy{padding:90px 80px;display:flex;flex-direction:column;justify-content:center}
+.dark{background:var(--ink);color:#EFE8DC}
+.dark .eyebrow{color:#A79D8E}
+.dark .muted{color:#A79D8E}
+.circle-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid #3A352D}
+.circle-steps div{padding:26px 22px 0 0}
+.circle-steps b{font-size:13px;color:var(--brass2);font-weight:500}
+.circle-steps h4{font-size:17px;font-weight:500;margin:6px 0 8px}
+.circle-steps p{font-size:13.5px;color:#A79D8E}
+
+/* ugc wall */
+.ugc{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;grid-auto-flow:dense}
+.ugc .tile{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--r)}
+.ugc .tile:nth-child(1),.ugc .tile:nth-child(6){grid-column:span 2;grid-row:span 2}
+.ugc .tile .who{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.4);opacity:0;transition:.3s}
+.ugc .tile:hover .who{opacity:1}
+
+/* reviews strip */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{background:var(--paper);padding:34px;border-radius:var(--r)}
+.quote p{font-size:16.5px;font-weight:400;line-height:1.55;margin:14px 0 22px}
+.quote .by{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+.verified{color:var(--ok);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* newsletter */
+.join{background:var(--bg2);padding:90px 0;text-align:center}
+.join form{display:flex;max-width:520px;margin:34px auto 0;border-bottom:1px solid var(--ink)}
+.join input{flex:1;background:none;border:0;outline:0;padding:14px 4px;font-size:15px}
+.join button{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:0 6px}
+
+footer{background:var(--ink);color:#BDB3A3;padding:80px 0 34px;font-size:13.5px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer h5{color:#EFE8DC;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:18px}
+footer li{list-style:none;margin:8px 0}
+footer a:hover{color:#fff}
+.foot-b{display:flex;justify-content:space-between;margin-top:70px;padding-top:24px;border-top:1px solid #2F2A23;font-size:12px}
+
+/* shop */
+.shop-head{padding:64px 0 34px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px;gap:16px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:36px;padding:0 16px;border:1px solid var(--line);border-radius:18px;font-size:12.5px;transition:.25s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.select{height:36px;border:1px solid var(--line);background:transparent;padding:0 12px;border-radius:18px;font-size:12.5px}
+
+/* product page */
+.crumbs{font-size:12px;color:var(--muted);padding:26px 0}
+.crumbs a:hover{color:var(--ink)}
+.pdp{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:start}
+.gallery{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:100px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;opacity:.55;outline:1px solid transparent;transition:.25s}
+.thumbs button.on{opacity:1;outline-color:var(--ink);outline-offset:2px}
+.main-ph{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
+.pinfo .h2{margin:10px 0 12px}
+.price-row{display:flex;align-items:center;gap:16px;font-size:20px;margin-bottom:22px}
+.pinfo .desc{color:var(--ink2);margin-bottom:30px;max-width:480px}
+.opt-label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:12px}
+.opt-label span:last-child{color:var(--muted);letter-spacing:.04em;text-transform:none;font-weight:400}
+.colors{display:flex;gap:12px;margin-bottom:28px}
+.colors button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.12);position:relative}
+.colors button.on::after{content:"";position:absolute;inset:-6px;border:1px solid var(--ink);border-radius:50%}
+.sizes{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.sizes button{min-width:64px;height:44px;border:1px solid var(--line);font-size:13px;padding:0 14px;border-radius:var(--r)}
+.sizes button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);height:52px;border-radius:var(--r)}
+.qty button{width:44px;height:100%;font-size:18px}
+.qty span{min-width:28px;text-align:center}
+.buy-row{display:flex;gap:12px}
+.buy-row .btn{flex:1}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.perks div{display:flex;gap:10px;align-items:flex-start}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:18px 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:flex;justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:18px;font-weight:300}
+.acc details[open] summary::after{content:"–"}
+.acc .in{padding:0 0 20px;color:var(--ink2);font-size:14px}
+.acc ul{padding-left:18px}
+
+.rev-wrap{display:grid;grid-template-columns:340px 1fr;gap:70px;padding:110px 0;border-top:1px solid var(--line);margin-top:110px}
+.rev-sum .big{font-size:64px;font-weight:500;line-height:1;letter-spacing:-.04em}
+.bars{margin:24px 0 30px}
+.bar{display:grid;grid-template-columns:22px 1fr 30px;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin:7px 0}
+.bar i{height:4px;background:var(--line);position:relative;border-radius:2px;overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.rev{padding:28px 0;border-bottom:1px solid var(--line)}
+.rev:first-child{padding-top:0}
+.rev h4{font-size:16px;font-weight:600;margin:8px 0 6px}
+.rev p{color:var(--ink2)}
+.rev .who{font-size:12.5px;color:var(--muted);margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.rev .photo{width:84px;height:84px;border-radius:var(--r);overflow:hidden;margin-top:14px}
+.rev.fresh{animation:fresh 1.6s var(--ease)}
+@keyframes fresh{from{background:#EADFC9}to{background:transparent}}
+
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(21,19,15,.45);opacity:0;pointer-events:none;transition:.35s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--paper);z-index:90;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-h{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.drawer-b{flex:1;overflow:auto;padding:8px 28px}
+.drawer-f{padding:22px 28px 28px;border-top:1px solid var(--line)}
+.ship-bar{font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.ship-track{height:3px;background:var(--line);border-radius:2px;margin-bottom:4px;overflow:hidden}
+.ship-track b{display:block;height:100%;background:var(--brass);transition:width .5s var(--ease)}
+.line-item{display:grid;grid-template-columns:86px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.line-item .ph{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
+.line-item .nm{font-size:14.5px;font-weight:500;line-height:1.3}
+.line-item .v{font-size:12.5px;color:var(--muted)}
+.mini-qty{display:inline-flex;align-items:center;border:1px solid var(--line);height:30px;margin-top:10px;border-radius:var(--r)}
+.mini-qty button{width:28px;height:100%}
+.mini-qty span{min-width:20px;text-align:center;font-size:13px}
+.rm{font-size:11.5px;color:var(--muted);text-decoration:underline;margin-top:8px;display:block}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.sum-row.total{font-size:17px;font-weight:500;margin:14px 0 18px;padding-top:14px;border-top:1px solid var(--line)}
+.empty{text-align:center;padding:70px 10px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:95;width:min(560px,calc(100% - 32px));max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border-radius:var(--r);padding:40px}
+.modal.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.x{width:36px;height:36px;display:grid;place-items:center;font-size:22px;font-weight:300}
+.star-pick{display:flex;gap:6px;font-size:30px;color:#CFC5B4;margin:6px 0 20px}
+.star-pick button{color:inherit;font-size:30px;line-height:1;transition:.15s}
+.star-pick button.on{color:var(--brass)}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{height:50px;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:0 14px;outline:0;transition:border .2s}
+.field textarea{height:110px;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+.field.err input{border-color:#B4483B}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+
+/* checkout */
+.co{display:grid;grid-template-columns:1.3fr 1fr;min-height:calc(100vh - 76px)}
+.co-main{padding:48px 70px 80px 0}
+.co-side{background:var(--bg2);padding:48px 0 80px 56px;box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax 0 0)}
+.steps{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 40px;color:var(--muted);flex-wrap:wrap}
+.steps .on{color:var(--ink);font-weight:500}
+.steps .done{color:var(--ok)}
+.express{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.express button{height:50px;border-radius:var(--r);background:#000;color:#fff;font-weight:600;font-size:15px}
+.express button.gp{background:#fff;color:#000;border:1px solid var(--line)}
+.or{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px;margin-bottom:28px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.radio{display:flex;align-items:center;gap:14px;border:1px solid var(--line);padding:18px;border-radius:var(--r);margin-bottom:10px;cursor:pointer;background:#fff;transition:.2s}
+.radio.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.radio .rd{width:18px;height:18px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;flex:none}
+.radio.on .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.radio .grow{flex:1}
+.radio small{display:block;color:var(--muted);font-size:12.5px}
+.co-line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;margin-bottom:16px}
+.co-line .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:visible}
+.co-line .ph>div{border-radius:var(--r);overflow:hidden;height:100%}
+.co-line .q{position:absolute;top:-8px;right:-8px;background:var(--muted);color:#fff;width:20px;height:20px;border-radius:50%;font-size:11px;display:grid;place-items:center}
+.promo{display:flex;gap:10px;margin:22px 0}
+.promo input{flex:1;height:46px;border:1px solid var(--line);padding:0 14px;border-radius:var(--r);background:#fff;outline:0}
+.promo button{height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:var(--r);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.secure{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:14px;justify-content:center}
+.paying{display:none;align-items:center;gap:10px}
+.btn.loading .lbl{display:none}.btn.loading .paying{display:flex}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* confirmation */
+.conf{max-width:880px;margin:0 auto;padding:80px 0 110px;text-align:center}
+.check{width:76px;height:76px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;margin:0 auto 30px}
+.check svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .8s .2s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);margin:56px 0;text-align:left}
+.timeline div{border-top:2px solid var(--line);padding-top:16px;padding-right:16px;font-size:13px;color:var(--muted)}
+.timeline div.done{border-color:var(--ink);color:var(--ink)}
+.timeline b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.conf-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.conf-card{background:var(--paper);padding:32px;border-radius:var(--r)}
+.ref{display:flex;margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.ref input{flex:1;border:0;outline:0;padding:0 14px;font-size:13px;background:none;min-width:0}
+.ref button{padding:0 16px;height:46px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-left:1px solid var(--line)}
+
+/* events */
+.ev-hero{padding:70px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.ev-list{border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:100px 150px 1.3fr 1fr auto;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.ev .date{font-family:var(--serif);line-height:1}
+.ev .date b{font-size:44px;font-weight:500;letter-spacing:-.03em;display:block}
+.ev .thumb{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.ev .date span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--sans);color:var(--muted)}
+.ev h3{font-size:21px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.ev .where{color:var(--muted);font-size:13.5px;margin-top:6px}
+.ev .cap{font-size:12.5px;color:var(--ink2)}
+.ev .cap i{display:block;height:3px;background:var(--line);margin-top:8px;border-radius:2px;overflow:hidden}
+.ev .cap i b{display:block;height:100%;background:var(--brass)}
+.pass{background:var(--ink);color:#EFE8DC;border-radius:6px;padding:30px;margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;position:relative;overflow:hidden}
+.pass::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px solid #3A352D}
+.qr{background:#fff;padding:10px;border-radius:4px;width:132px;height:132px;display:grid;place-items:center}
+.qr img,.qr canvas{width:112px!important;height:112px!important}
+
+/* studio */
+.studio-h{padding:56px 0 30px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi{background:var(--paper);padding:24px;border-radius:var(--r)}
+.kpi span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.kpi b{display:block;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:8px 0 4px}
+.kpi small{font-size:12px;color:var(--ok)}
+.panels{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:90px}
+.panel{background:var(--paper);padding:28px;border-radius:var(--r)}
+.panel h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:20px;display:flex;justify-content:space-between}
+.chart{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.chart i{width:100%;background:var(--ink);border-radius:2px 2px 0 0;min-height:4px;transition:height .8s var(--ease)}
+.chart div:last-child i{background:var(--brass)}
+.chart span{font-size:11px;color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+.t th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:0 0 12px}
+.t td{padding:13px 0;border-top:1px solid var(--line)}
+.pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:12px;background:#E5EFE7;color:var(--ok)}
+.pill.amber{background:#F3E8D2;color:#8A6424}
+.funnel div{display:flex;justify-content:space-between;font-size:13px;margin:10px 0 4px}
+.funnel i{display:block;height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.funnel i b{display:block;height:100%;background:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:var(--r);font-size:13.5px;opacity:0;transition:.4s var(--ease);z-index:120;pointer-events:none;display:flex;gap:10px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.proto{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--paper);border:1px solid var(--line);font-size:11px;padding:8px 12px;border-radius:20px;color:var(--muted);box-shadow:0 10px 30px -12px rgba(0,0,0,.2)}
+.proto b{color:var(--ink);font-weight:500}
+.fade{animation:fd .6s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+.mnav{display:none}
+
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero,.split,.pdp,.rev-wrap,.co,.ev-hero,.panels{grid-template-columns:1fr}
+  .split .copy{padding:64px 32px}
+  .split .art{min-height:420px}
+  .gallery{position:static}
+  .co-main{padding:30px 0 40px}
+  .co-side{padding:36px 0;clip-path:inset(0 -100vmax)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr}
+  .circle-steps{grid-template-columns:1fr 1fr}
+  .ev{grid-template-columns:90px 1fr;row-gap:14px}
+  .ev .thumb{display:none}
+  .ev .cap{grid-column:2}
+  .ev .btn{grid-column:2;justify-self:start}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav-l,.nav-r .hide-m{display:none}
+  .nav-in{grid-template-columns:auto 1fr auto;height:64px}
+  .logo{font-size:22px;text-align:center}
+  .burger{display:grid;place-items:center;width:36px;height:36px}
+  .grid{gap:28px 14px}
+  .card .nm{font-size:18px}
+  .card .meta{flex-direction:column;gap:2px}
+  .ugc{grid-template-columns:repeat(3,1fr)}
+  .ugc .tile:nth-child(6){grid-column:span 1;grid-row:span 1}
+  .hero{padding-top:30px;padding-bottom:60px;gap:36px}
+  .hero-meta{gap:26px}
+  section.block{padding:76px 0}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .gallery{grid-template-columns:1fr}
+  .thumbs{flex-direction:row;order:2}
+  .thumbs button{width:64px}
+  .rev-wrap{padding:70px 0;margin-top:70px;gap:40px}
+  .timeline{grid-template-columns:1fr 1fr;gap:20px 0}
+  .conf-cards,.row3{grid-template-columns:1fr}
+  .modal{padding:28px 22px}
+  .modal .row2{grid-template-columns:1fr}
+  .pass{grid-template-columns:1fr;justify-items:start}
+  .proto{display:none}
+  .mnav{position:fixed;inset:64px 0 0 0;background:var(--bg);z-index:49;padding:30px 20px;flex-direction:column;gap:6px}
+  .mnav.on{display:flex}
+  .mnav a{font-family:var(--serif);font-size:36px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .kpi b{font-size:32px}
+  .foot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">Complimentary shipping over $250 · <b>Drop 04 “Full Circle”</b> opens to members first</div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <nav class="nav-l">
+      <a href="#/shop" data-r="shop">Shop</a>
+      <a href="#/events" data-r="events">Events</a>
+      <a href="#/#circle" data-r="circle">The Circle</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h16M3 15h16"/></svg></button>
+    <a href="#/" class="logo">EXCHEQUERE</a>
+    <div class="nav-r">
+      <a href="#/studio" class="hide-m" data-r="studio">Studio</a>
+      <a href="#/order" class="hide-m">Track order</a>
+      <button class="bag-btn" id="bagBtn" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500"><span class="hide-m">Bag</span><span class="bag-count" id="bagCount">0</span></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav">
+  <a href="#/shop">Shop</a><a href="#/events">Events</a><a href="#/#circle">The Circle</a><a href="#/order">Track order</a><a href="#/studio">Studio</a>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="color:#EFE8DC;padding:0;font-size:26px">EXCHEQUERE</div>
+        <p style="max-width:340px;margin-top:18px">Designer objects, launched live and finished by the people who live with them. Everybody gets to shine.</p>
+      </div>
+      <div><h5>Shop</h5><ul><li><a href="#/shop?c=Ceramics">Ceramics</a></li><li><a href="#/shop?c=Lighting">Lighting</a></li><li><a href="#/shop?c=Leather">Leather</a></li><li><a href="#/shop?c=Home">Home</a></li></ul></div>
+      <div><h5>Community</h5><ul><li><a href="#/events">Live events</a></li><li><a href="#/#circle">The Circle</a></li><li><a href="#/#wall">Wear it, share it</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#/order">Track an order</a></li><li><a href="#/">Shipping &amp; returns</a></li><li><a href="#/">Care guide</a></li></ul></div>
+    </div>
+    <div class="foot-b"><span>© 2026 Exchequere. Cottonwood, United States. · Photography via <a href="https://www.pexels.com" style="color:#EFE8DC">Pexels</a></span><span>Prototype by <a href="https://uvais.tech" style="color:#EFE8DC">uvais.tech</a></span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"></aside>
+<div class="modal" id="modal" role="dialog"></div>
+<div class="toast" id="toast"></div>
+<div class="proto">Interactive prototype · <b>try the full checkout</b></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ---------- Product art (generated, no external images) ---------- */
+const PHOTO=(id,alt='')=>`<img class="pimg" src="p-${id}.jpg" alt="${alt}" loading="lazy" decoding="async">`;
+function art(shape,c){return PHOTO(c.img,c.n||'')}
+const LIFE=['27180805','7302800','6615807','7407956','6692145','27975928','8356825','8767273','12533742','39007190','30380611','6739224'];
+function scene(i){return PHOTO(LIFE[i%LIFE.length])}
+
+/* ---------- Data ---------- */
+const C=(n,fg,img)=>({n,fg,img});
+const PRODUCTS=[
+ {id:'aria-vase',name:'Aria Vase',cat:'Ceramics',price:240,badge:'Drop 04',colors:[C('Bone','#EFEBE4','36382219'),C('Sand','#C9A27A','37912697'),C('Sage','#A9B8AE','7000100')],gallery:['6739224'],sizes:['Small','Large'],desc:'Thrown by hand in a single pull, then burnished twice. A shoulder that catches window light all afternoon.',details:['Stoneware, satin interior glaze','Small 24cm · Large 36cm','Watertight, made in small batches of 40']},
+ {id:'halo-lamp',name:'Halo Table Lamp',cat:'Lighting',price:420,badge:'Bestseller',colors:[C('Mist','#B8CCD0','40959593'),C('Ivory','#EFE3C8','34237532'),C('Bronze','#6B4A35','28195577')],gallery:['39007190'],sizes:['One size'],desc:'A dome that softens a room to candlelight. Brushed brass stem, warm-dim LED included.',details:['Powder-coated aluminium, brushed brass','H 46cm · Ø 38cm','2700K dimmable, 3m fabric cord']},
+ {id:'atelier-tote',name:'Atelier Tote',cat:'Leather',price:360,badge:'Drop 04',colors:[C('Cognac','#8B4A26','10919291'),C('Croc Noir','#2A2521','27046143'),C('Bordeaux','#6E2A22','4830926'),C('Olive','#6F6B45','27100522')],gallery:[],sizes:['Medium','Large'],desc:'Vegetable-tanned leather that darkens with you. Hand-stitched edges, brass hardware, a laptop that fits.',details:['Full-grain vegetable-tanned leather','Fits 15" laptop','Monogram available at checkout']},
+ {id:'orbit-stool',name:'Orbit Stool',cat:'Home',price:310,colors:[C('Walnut','#8A5A3B','36085626'),C('Honey','#D49A5E','10557274'),C('Natural','#C9A983','3236265')],gallery:['32085882'],sizes:['Counter','Bar'],desc:'One solid seat, four turned legs. Equally at home at the kitchen island or beside a bed.',details:['Solid hardwood, hard-wax oil','Counter 65cm · Bar 75cm','Ships flat, 4-minute assembly']},
+ {id:'n04-candle',name:'N°04 Full Circle Candle',cat:'Home',price:68,badge:'Event exclusive',colors:[C('Fig & Smoke','#2B2724','40555666'),C('Amber Tea','#8A4B22','7004668')],gallery:['7004675'],sizes:['300g','600g'],desc:'The scent we pour at every live event — fig leaf, cedar smoke and a little tea. Burns for 60 hours.',details:['Coconut-soy wax, cotton wick','300g ≈ 60h · 600g ≈ 110h','Refillable vessel']},
+ {id:'dune-bowl',name:'Dune Bowls, Set of 4',cat:'Ceramics',price:145,colors:[C('Chalk','#EDE9E2','6611432')],gallery:['6611419'],sizes:['Ø 14cm','Ø 18cm'],desc:'Pinched by hand so no two rims are the same. For rice, fruit, salt or nothing at all.',details:['Stoneware, food safe','Dishwasher safe','Each piece unique']},
+ {id:'meridian-ring',name:'Meridian Ring',cat:'Jewellery',price:290,badge:'New',colors:[C('Gold','#C8A35B','17069421'),C('Antique Gold','#A8873F','13292953')],gallery:[],sizes:['5','6','7','8','9'],desc:'A softened band with a single lab-grown stone set low, so it never snags.',details:['Recycled 14k gold vermeil','Lab-grown white sapphire','Free resizing for 60 days']},
+ {id:'loom-throw',name:'Loom Wool Throw',cat:'Home',price:195,colors:[C('Oat','#E8DFCF','30350495'),C('Sage','#BFD3B4','30380611')],gallery:[],sizes:['130×180'],desc:'Woven on a 1960s loom from undyed merino. Heavy enough to matter, light enough to travel.',details:['100% merino wool','130 × 180cm, fringed','Dry clean or air']}
+];
+const NAMES=['Maya R.','Jordan T.','Priya S.','Elena V.','Marcus D.','Hannah K.','Sofia L.','Daniel W.','Aisha B.','Chris P.'];
+const CITIES=['Phoenix, AZ','Sedona, AZ','Austin, TX','Denver, CO','Los Angeles, CA','Brooklyn, NY','Chicago, IL','Scottsdale, AZ'];
+const RTEXT=[['Better than the photos','The finish is beautiful in person. I bought it at the pop-up and came back online for a second one.'],['Heirloom quality','You can feel the care in it. Packaging alone felt like a gift.'],['The room changed','Placed it by the window and the whole corner suddenly feels intentional.'],['Worth the wait','Joined early access, got it on drop day. Already getting compliments.'],['Exactly as described','Weight, colour and size all spot on. Shipping took four days.'],['Gifted it, kept wanting it','Bought one for my sister and immediately ordered my own.']];
+const state={cart:[],reviews:{},orders:[],member:false,rsvps:{}};
+PRODUCTS.forEach((p,i)=>{state.reviews[p.id]=Array.from({length:3+i%3},(_,k)=>{const t=RTEXT[(i+k)%RTEXT.length];return{n:NAMES[(i*3+k)%NAMES.length],city:CITIES[(i+k)%CITIES.length],r:k===2&&i%2?4:5,t:t[0],b:t[1],d:`${(k+1)*6} days ago`,v:true,ev:k===0}})});
+const EVENTS=[
+ {id:'e1',img:'7763082',d:'14',m:'Dec',title:'Full Circle — Drop 04 Launch',where:'Old Town Cottonwood · Gallery 89',time:'6 – 9 pm',cap:72,type:'Launch night'},
+ {id:'e2',img:'36220308',d:'20',m:'Dec',title:'Candle Pouring Social',where:'Sedona · The Garden Room',time:'2 – 5 pm',cap:88,type:'Workshop'},
+ {id:'e3',img:'34507151',d:'11',m:'Jan',title:'Live Studio Stream & Q&A',where:'Online · Instagram & TikTok Live',time:'7 pm MST',cap:34,type:'Live stream'},
+ {id:'e4',img:'26424659',d:'25',m:'Jan',title:'Phoenix Pop-Up Market',where:'Roosevelt Row · Phoenix',time:'11 am – 6 pm',cap:51,type:'Pop-up'}
+];
+try{const s=JSON.parse(localStorage.getItem('exq')||'null');if(s){state.cart=s.cart||[];state.orders=s.orders||[];state.member=!!s.member;state.rsvps=s.rsvps||{};if(s.extra)for(const k in s.extra)state.reviews[k]=[...s.extra[k],...state.reviews[k]]}}catch(e){}
+function save(){try{const extra={};for(const k in state.reviews){const f=state.reviews[k].filter(r=>r.mine);if(f.length)extra[k]=f}localStorage.setItem('exq',JSON.stringify({cart:state.cart,orders:state.orders,member:state.member,rsvps:state.rsvps,extra}))}catch(e){}}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s); const app=$('#app');
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const stars=r=>{let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'<span class="off">★</span>';return `<span class="stars">${s}</span>`};
+const avg=id=>{const rs=state.reviews[id];return rs.reduce((a,b)=>a+b.r,0)/rs.length};
+function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function card(p){
+  return `<a class="card fade" href="#/p/${p.id}">
+    <div class="ph">${art(p.shape,p.colors[0])}${p.badge?`<span class="badge">${p.badge}</span>`:''}
+      <div class="quick"><button class="btn btn-light btn-block" onclick="event.preventDefault();event.stopPropagation();addToBag('${p.id}',0,'${p.sizes[0]}',1)">Quick add — ${money(p.price)}</button></div></div>
+    <div class="meta"><div><div class="nm">${p.name}</div><div class="sub">${p.cat} · ${p.colors.length} colour${p.colors.length>1?'s':''}</div></div><div class="pr">${money(p.price)}</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="swatches">${p.colors.map(c=>`<span class="sw" style="background:${c.fg}"></span>`).join('')}</div><span style="font-size:11.5px;color:var(--muted)">${stars(avg(p.id))} ${state.reviews[p.id].length}</span></div>
+  </a>`;
+}
+
+/* ---------- Pages ---------- */
+function Home(){
+  const hero=P('aria-vase');
+  return `
+  <div class="wrap hero fade">
+    <div>
+      <div class="eyebrow">Drop 04 — Full Circle · Live Dec 14</div>
+      <h1 class="h1" style="margin-top:22px">Objects that<br>bring the day<br><em class="it">full circle.</em></h1>
+      <p class="lead">Designer pieces for the home and the hand — launched live at our events, made in small batches, and finished by the people who live with them. Everybody gets to shine.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#/shop" class="btn btn-dark">Shop the drop</a><a href="#/events" class="btn btn-line">Join a live event</a></div>
+      <div class="hero-meta"><div><b>40</b><span>pieces per batch</span></div><div><b>4.9</b><span>${stars(5)} verified</span></div><div><b>12</b><span>live events a year</span></div></div>
+    </div>
+    <a href="#/p/${hero.id}" class="hero-art">${PHOTO('37912697','Aria Vase in Sand')}
+      <div class="tag"><span class="dot"></span><div><div style="font-family:var(--serif);font-size:19px;line-height:1.1">Aria Vase, Sand</div><div style="font-size:12px;color:var(--muted)">Unveiled live · ${money(hero.price)}</div></div></div>
+    </a>
+  </div>
+  <div class="marquee"><div class="marquee-in">${Array(2).fill(['Made in batches of forty','Launched live, never mass-made','Reviewed by real owners','Complimentary returns, 30 days','Members shop first']).flat().map(s=>`<span>${s}</span>`).join('')}</div></div>
+
+  <section class="block wrap">
+    <div class="sec-head"><div><div class="eyebrow">The collection</div><h2 class="h2" style="margin-top:12px">Drop 04, in full.</h2></div><a href="#/shop" class="link">View all ${PRODUCTS.length} pieces</a></div>
+    <div class="grid">${PRODUCTS.slice(0,4).map(card).join('')}</div>
+  </section>
+
+  <section class="split dark" id="circle">
+    <div class="art">${PHOTO('7004668','N°04 candle')}</div>
+    <div class="copy">
+      <div class="eyebrow">The Circle</div>
+      <h2 class="h2" style="margin:14px 0 20px">From the event floor<br><em class="it">to your front door.</em></h2>
+      <p class="muted" style="max-width:460px">Every piece starts in a room full of people. You see it live, take it home, and your review and photo help introduce it to the next person. That’s the circle.</p>
+      <div class="circle-steps">
+        <div><b>i.</b><h4>See it live</h4><p>Launch nights, pop-ups and live streams.</p></div>
+        <div><b>ii.</b><h4>Scan &amp; claim</h4><p>QR at the event unlocks member pricing.</p></div>
+        <div><b>iii.</b><h4>Live with it</h4><p>Ships in 3–5 days, plastic-free.</p></div>
+        <div><b>iv.</b><h4>Share &amp; shine</h4><p>Review, post, earn credit for the next drop.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head"><div><div class="eyebrow">Verified owners</div><h2 class="h2" style="margin-top:12px">In their words.</h2></div><div style="text-align:right"><div class="serif" style="font-size:40px;line-height:1">4.9 <span style="font-size:20px;color:var(--muted)">/ 5</span></div><div style="font-size:12.5px;color:var(--muted)">from ${Object.values(state.reviews).flat().length} verified reviews</div></div></div>
+    <div class="quotes">${[['halo-lamp',0],['atelier-tote',0],['n04-candle',1]].map(([id,k])=>{const r=state.reviews[id][k];return `<a class="quote" href="#/p/${id}">${stars(r.r)}<p>“${r.b}”</p><div class="by"><span>${r.n} · ${P(id).name}</span><span class="verified">✓ Verified</span></div></a>`}).join('')}</div>
+  </section>
+
+  <section class="wrap" id="wall" style="padding-bottom:110px">
+    <div class="sec-head"><div><div class="eyebrow">#ExchequereCircle</div><h2 class="h2" style="margin-top:12px">Wear it. Share it. Shine.</h2></div><a class="link" href="#/events">Get featured at our next event</a></div>
+    <div class="ugc">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const p=PRODUCTS[i%PRODUCTS.length];return `<a class="tile" href="#/p/${p.id}">${i%3===0?art(p.shape,p.colors[i%p.colors.length],i%3):scene(i)}<span class="who">@${NAMES[i%NAMES.length].split(' ')[0].toLowerCase()}.home · ${p.name}</span></a>`}).join('')}</div>
+  </section>
+
+  <section class="split">
+    <div class="copy" style="background:var(--paper)">
+      <div class="eyebrow">Next live event</div>
+      <h2 class="h2" style="margin:14px 0 18px">${EVENTS[0].title}</h2>
+      <p style="color:var(--ink2);max-width:440px">${EVENTS[0].where} · ${EVENTS[0].m} ${EVENTS[0].d}, ${EVENTS[0].time}. First look at the full drop, candle pouring, and members-only pricing for everyone who RSVPs.</p>
+      <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap"><button class="btn btn-dark" onclick="rsvp('e1')">RSVP — free</button><a class="btn btn-line" href="#/events">All events</a></div>
+    </div>
+    <div class="art">${PHOTO('7763082','Launch night crowd')}</div>
+  </section>
+
+  <section class="join">
+    <div class="wrap">
+      <div class="eyebrow">Members shop first</div>
+      <h2 class="h2" style="margin-top:14px">Get early access to Drop 04.</h2>
+      <p style="color:var(--ink2);margin-top:12px">48 hours before everyone else, plus 10% off your first order.</p>
+      <form onsubmit="event.preventDefault();joinList(this)"><input type="email" required placeholder="Your email address"><button>Join</button></form>
+    </div>
+  </section>`;
+}
+
+function Shop(q){
+  const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))];
+  const c=q.get('c')||'All', s=q.get('s')||'featured';
+  let list=PRODUCTS.filter(p=>c==='All'||p.cat===c);
+  if(s==='low')list=[...list].sort((a,b)=>a.price-b.price);
+  if(s==='high')list=[...list].sort((a,b)=>b.price-a.price);
+  if(s==='rated')list=[...list].sort((a,b)=>avg(b.id)-avg(a.id));
+  return `<div class="wrap fade">
+    <div class="shop-head"><div><div class="eyebrow">Shop · ${c==='All'?'Everything':c}</div><h1 class="h2" style="margin-top:12px">${c==='All'?'The full collection':c}</h1></div><p style="max-width:380px;color:var(--ink2)">Small batches, launched live. When a batch is gone, it’s gone until the next event.</p></div>
+    <div class="toolbar"><div class="chips">${cats.map(x=>`<button class="chip ${x===c?'on':''}" onclick="go('#/shop?c=${x}&s=${s}')">${x}</button>`).join('')}</div>
+      <div style="display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted)">${list.length} pieces <select class="select" onchange="go('#/shop?c=${c}&s='+this.value)">${[['featured','Featured'],['rated','Top rated'],['low','Price: low to high'],['high','Price: high to low']].map(([v,l])=>`<option value="${v}" ${v===s?'selected':''}>${l}</option>`).join('')}</select></div></div>
+    <div class="grid" style="padding-bottom:110px">${list.map(card).join('')}</div>
+  </div>`;
+}
+
+let pdp={c:0,s:0,q:1,v:0};
+function Product(id){
+  const p=P(id); if(!p)return NotFound();
+  const rs=state.reviews[id], a=avg(id), col=p.colors[pdp.c];
+  const gal=[col.img,...p.colors.filter(c=>c!==col).map(c=>c.img),...p.gallery].slice(0,4);
+  const dist=[5,4,3,2,1].map(n=>rs.filter(r=>r.r===n).length);
+  const related=PRODUCTS.filter(x=>x.id!==id).slice(0,4);
+  return `<div class="wrap fade">
+    <div class="crumbs"><a href="#/">Home</a> / <a href="#/shop?c=${p.cat}">${p.cat}</a> / ${p.name}</div>
+    <div class="pdp">
+      <div class="gallery"><div class="thumbs">${gal.map((g,v)=>`<button class="${v===pdp.v?'on':''}" onclick="pdp.v=${v};render()">${PHOTO(g)}</button>`).join('')}</div><div class="main-ph">${PHOTO(gal[pdp.v]||gal[0],p.name+' — '+col.n)}</div></div>
+      <div class="pinfo">
+        <div class="eyebrow">${p.badge||p.cat} · Batch of 40</div>
+        <h1 class="h2">${p.name}</h1>
+        <div class="price-row">${money(p.price)} <a href="#reviews" style="font-size:13px;color:var(--muted)">${stars(a)} ${a.toFixed(1)} · ${rs.length} reviews</a></div>
+        <p class="desc">${p.desc}</p>
+        <div class="opt-label"><span>Colour</span><span>${col.n}</span></div>
+        <div class="colors">${p.colors.map((c,i)=>`<button class="${i===pdp.c?'on':''}" style="background:${c.fg}" title="${c.n}" onclick="pdp.c=${i};pdp.v=0;render()"></button>`).join('')}</div>
+        <div class="opt-label"><span>Size</span><span>${p.sizes[pdp.s]}</span></div>
+        <div class="sizes">${p.sizes.map((s,i)=>`<button class="${i===pdp.s?'on':''}" onclick="pdp.s=${i};render()">${s}</button>`).join('')}</div>
+        <div class="buy-row"><div class="qty"><button onclick="pdp.q=Math.max(1,pdp.q-1);render()">−</button><span>${pdp.q}</span><button onclick="pdp.q++;render()">+</button></div>
+          <button class="btn btn-dark" onclick="addToBag('${p.id}',pdp.c,'${p.sizes[pdp.s]}',pdp.q)">Add to bag — ${money(p.price*pdp.q)}</button></div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:12px">Only <b style="color:var(--ink)">${9+p.price%11}</b> left in this batch · Ships in 3–5 days</p>
+        <div class="perks"><div>✦<span>Complimentary shipping over $250</span></div><div>↺<span>30-day returns, free</span></div><div>◎<span>Unveiled live at our events</span></div><div>✓<span>Review it, earn $20 credit</span></div></div>
+        <div class="acc">
+          <details open><summary>Details</summary><div class="in"><ul>${p.details.map(d=>`<li>${d}</li>`).join('')}</ul></div></details>
+          <details><summary>Shipping &amp; returns</summary><div class="in">Ships from Cottonwood, AZ in plastic-free packaging. Free returns within 30 days — print a label from your order page.</div></details>
+          <details><summary>The story</summary><div class="in">Designed for Drop 04 “Full Circle” and first shown at our launch night. Each batch is numbered; yours arrives with a signed card.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-wrap" id="reviews">
+      <div class="rev-sum">
+        <div class="eyebrow">Reviews</div>
+        <div class="big" style="margin-top:14px">${a.toFixed(1)}</div>
+        <div>${stars(a)} <span style="font-size:13px;color:var(--muted)">${rs.length} verified reviews</span></div>
+        <div class="bars">${dist.map((n,i)=>`<div class="bar"><span>${5-i}★</span><i><b style="width:${rs.length?n/rs.length*100:0}%"></b></i><span>${n}</span></div>`).join('')}</div>
+        <button class="btn btn-line btn-block" onclick="openReview('${id}')">Write a review</button>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Owners who review get $20 toward the next drop.</p>
+      </div>
+      <div>${rs.map((r,i)=>`<div class="rev ${r.fresh?'fresh':''}">${stars(r.r)}<h4>${esc(r.t)}</h4><p>${esc(r.b)}</p>${r.photo?`<div class="photo">${art(p.shape,p.colors[r.photo-1],2)}</div>`:''}<div class="who"><b style="color:var(--ink);font-weight:500">${esc(r.n)}</b><span>${esc(r.city)}</span><span class="verified">✓ Verified buyer</span>${r.ev?'<span class="pill amber">Bought at a live event</span>':''}<span>${r.d}</span></div></div>`).join('')}</div>
+    </div>
+
+    <section style="padding-bottom:110px"><div class="sec-head"><h2 class="h2">Complete the room.</h2><a class="link" href="#/shop">Shop all</a></div><div class="grid">${related.map(card).join('')}</div></section>
+  </div>`;
+}
+
+let co={step:1,ship:'std',pay:'card',email:'',name:'',addr:'',city:'',zip:'',state:'AZ',promo:'',disc:0};
+function totals(){const sub=state.cart.reduce((a,l)=>a+P(l.id).price*l.q,0);const ship=sub===0?0:co.ship==='exp'?24:(sub>=250?0:12);const disc=Math.round(sub*co.disc);const tax=Math.round((sub-disc)*0.0835*100)/100;return{sub,ship,disc,tax,total:sub-disc+ship+tax}}
+function Checkout(){
+  if(!state.cart.length)return `<div class="wrap empty fade" style="padding:140px 0"><h1 class="h2">Your bag is empty.</h1><p style="color:var(--muted);margin:14px 0 30px">Add a piece from Drop 04 to start checkout.</p><a class="btn btn-dark" href="#/shop">Shop the drop</a></div>`;
+  const t=totals();
+  const stepNames=['Information','Delivery','Payment'];
+  let body='';
+  if(co.step===1)body=`
+    <div class="express"><button onclick="fastPay()"> Pay</button><button class="gp" onclick="fastPay()"><b style="color:#4285F4">G</b> Pay</button></div>
+    <div class="or">or continue below</div>
+    <div class="h3" style="margin-bottom:18px">Contact</div>
+    <div class="field"><label>Email</label><input id="f-email" type="email" value="${esc(co.email)}" placeholder="you@example.com"></div>
+    <label style="display:flex;gap:10px;font-size:13px;color:var(--ink2);margin:-4px 0 28px;align-items:center"><input type="checkbox" checked> Send me early access to the next drop</label>
+    <div class="h3" style="margin-bottom:18px">Shipping address</div>
+    <div class="field"><label>Full name</label><input id="f-name" value="${esc(co.name)}" placeholder="First and last name"></div>
+    <div class="field"><label>Address</label><input id="f-addr" value="${esc(co.addr)}" placeholder="Street and number"></div>
+    <div class="row3"><div class="field"><label>City</label><input id="f-city" value="${esc(co.city)}" placeholder="Cottonwood"></div><div class="field"><label>State</label><select id="f-state">${['AZ','CA','CO','NV','NM','NY','TX','UT'].map(s=>`<option ${s===co.state?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label>ZIP</label><input id="f-zip" value="${esc(co.zip)}" placeholder="86326" inputmode="numeric"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:14px;flex-wrap:wrap"><a class="link" href="#/shop">← Keep shopping</a><button class="btn btn-dark" onclick="coNext()">Continue to delivery</button></div>`;
+  if(co.step===2)body=`
+    <div class="summary-box" style="border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;margin-bottom:30px;background:#fff;font-size:13.5px">
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)"><span style="color:var(--muted)">Contact</span><span>${esc(co.email)}</span><a onclick="co.step=1;render()" style="cursor:pointer;text-decoration:underline">Change</a></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0"><span style="color:var(--muted)">Ship to</span><span>${esc(co.addr)}, ${esc(co.city)} ${co.state}</span><a onclick="co.step=1;render()" style="cursor:pointer;text-decoration:underline">Change</a></div></div>
+    <div class="h3" style="margin-bottom:18px">Delivery</div>
+    ${[['std','Standard · 3–5 business days',t.sub>=250?'Free':'$12'],['exp','Express · 1–2 business days','$24'],['pick','Collect at Dec 14 launch night','Free']].map(([v,l,pr])=>`<div class="radio ${co.ship===v?'on':''}" onclick="co.ship='${v}';render()"><span class="rd"></span><div class="grow">${l}${v==='pick'?'<small>Pick up in person at Gallery 89, Old Town Cottonwood</small>':''}</div><span>${v==='pick'?'Free':pr}</span></div>`).join('')}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:14px;flex-wrap:wrap"><a class="link" onclick="co.step=1;render()" style="cursor:pointer">← Information</a><button class="btn btn-dark" onclick="co.step=3;render()">Continue to payment</button></div>`;
+  if(co.step===3)body=`
+    <div class="h3" style="margin-bottom:6px">Payment</div><p style="font-size:13px;color:var(--muted);margin-bottom:18px">All transactions are secure and encrypted. <i>(Prototype — no real charge.)</i></p>
+    <div class="radio ${co.pay==='card'?'on':''}" onclick="co.pay='card';render()"><span class="rd"></span><div class="grow">Credit or debit card</div><span style="font-size:11px;letter-spacing:.08em;color:var(--muted)">VISA · MC · AMEX</span></div>
+    ${co.pay==='card'?`<div style="padding:18px;border:1px solid var(--line);border-top:0;margin:-11px 0 10px;background:var(--bg)"><div class="field"><label>Card number</label><input value="4242 4242 4242 4242"></div><div class="row2"><div class="field"><label>Expiry</label><input value="12 / 28"></div><div class="field"><label>CVC</label><input value="123"></div></div></div>`:''}
+    <div class="radio ${co.pay==='klarna'?'on':''}" onclick="co.pay='klarna';render()"><span class="rd"></span><div class="grow">Pay in 4 interest-free<small>4 payments of ${money(Math.round(t.total/4*100)/100)}</small></div></div>
+    <button class="btn btn-dark btn-block" id="payBtn" style="margin-top:24px;height:58px" onclick="placeOrder()"><span class="lbl">Pay ${money(t.total)}</span><span class="paying"><span class="spin"></span>Processing</span></button>
+    <div class="secure">🔒 Secured checkout · 30-day free returns</div>
+    <a class="link" onclick="co.step=2;render()" style="cursor:pointer;display:inline-block;margin-top:24px">← Delivery</a>`;
+  return `<div class="wrap fade"><div class="co">
+    <div class="co-main">
+      <a href="#/" class="logo" style="display:none"></a>
+      <div class="steps"><a href="#/shop">Bag</a> › ${stepNames.map((n,i)=>`<span class="${i+1===co.step?'on':i+1<co.step?'done':''}">${i+1<co.step?'✓ ':''}${n}</span>`).join(' › ')}</div>
+      ${body}
+    </div>
+    <aside class="co-side">
+      ${state.cart.map(l=>{const p=P(l.id);return `<div class="co-line"><div class="ph"><div>${art(p.shape,p.colors[l.c])}</div><span class="q">${l.q}</span></div><div><div class="serif" style="font-size:18px;line-height:1.15">${p.name}</div><div style="font-size:12px;color:var(--muted)">${p.colors[l.c].n} · ${l.s}</div></div><div>${money(p.price*l.q)}</div></div>`}).join('')}
+      <div class="promo"><input id="promo" placeholder="Gift card or code (try CIRCLE10)" value="${esc(co.promo)}"><button onclick="applyPromo()">Apply</button></div>
+      <div class="sum-row"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+      ${t.disc?`<div class="sum-row" style="color:var(--ok)"><span>Discount · ${esc(co.promo.toUpperCase())}</span><span>−${money(t.disc)}</span></div>`:''}
+      <div class="sum-row"><span>Shipping</span><span>${co.step<2?'Calculated next':t.ship?money(t.ship):'Free'}</span></div>
+      <div class="sum-row"><span>Estimated tax</span><span>${money(t.tax)}</span></div>
+      <div class="sum-row total"><span>Total</span><span><small style="font-size:11px;color:var(--muted);font-weight:400">USD</small> ${money(t.total)}</span></div>
+      <div style="background:var(--paper);padding:18px;border-radius:var(--r);font-size:13px;color:var(--ink2);display:flex;gap:12px"><span style="color:var(--brass)">✦</span><span>You’ll earn <b>${Math.round(t.sub/10)} Circle points</b> and a $20 credit when you review this order.</span></div>
+    </aside>
+  </div></div>`;
+}
+
+function Confirmation(id){
+  const o=state.orders.find(x=>x.id===id)||state.orders[0];
+  if(!o)return TrackLookup();
+  const placed=new Date(o.at);const eta=new Date(o.at+(o.ship==='exp'?2:5)*864e5);
+  const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const ref=`exchequere.com/r/${(o.name||'friend').split(' ')[0].toLowerCase()}${o.id.slice(-3)}`;
+  return `<div class="wrap fade"><div class="conf">
+    <div class="check"><svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17.5l6.5 6.5L27 10"/></svg></div>
+    <div class="eyebrow">Order ${o.id} · confirmed</div>
+    <h1 class="h2" style="margin:14px 0 14px">Thank you${o.name?', '+esc(o.name.split(' ')[0]):''}. <em class="it">It’s yours.</em></h1>
+    <p style="color:var(--ink2);max-width:520px;margin:0 auto">A confirmation is on its way to ${esc(o.email||'your inbox')}. ${o.ship==='pick'?'Collect it at launch night on Dec 14 — show the QR at the door.':`Expected ${fmt(eta)}.`}</p>
+    <div class="timeline">
+      <div class="done"><b>Confirmed</b>${fmt(placed)}</div>
+      <div class="${o.demo>0?'done':''}"><b>Packed by hand</b>Within 24h</div>
+      <div class="${o.demo>1?'done':''}"><b>${o.ship==='pick'?'Ready to collect':'Shipped'}</b>${o.ship==='pick'?'Dec 14':'Tracking by text'}</div>
+      <div class="${o.demo>2?'done':''}"><b>${o.ship==='pick'?'Collected':'Delivered'}</b>${o.ship==='pick'?'Gallery 89':fmt(eta)}</div>
+    </div>
+    <div style="text-align:left;background:var(--paper);padding:26px 30px;border-radius:var(--r);margin-bottom:18px">
+      ${o.items.map(l=>{const p=P(l.id);return `<div class="co-line" style="grid-template-columns:56px 1fr auto auto;gap:18px"><div class="ph"><div>${art(p.shape,p.colors[l.c])}</div></div><div><div class="serif" style="font-size:18px">${p.name}</div><div style="font-size:12px;color:var(--muted)">${p.colors[l.c].n} · ${l.s} · Qty ${l.q}</div></div><button class="link" onclick="${o.demo>2?`openReview('${p.id}')`:`toast('You can review once it’s delivered — try “Simulate delivery”')`}">Review</button><div>${money(p.price*l.q)}</div></div>`}).join('')}
+      <div class="sum-row total" style="margin-bottom:0"><span>Paid</span><span>${money(o.total)}</span></div>
+    </div>
+    <div class="conf-cards">
+      <div class="conf-card"><div class="eyebrow">Share the circle</div><div class="h3" style="margin:10px 0 8px">Give $25, get $25.</div><p style="font-size:13.5px;color:var(--ink2)">Friends get $25 off their first piece. You get $25 when they order.</p><div class="ref"><input readonly value="${ref}"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('https://${ref}').catch(()=>{});toast('Referral link copied')">Copy</button></div></div>
+      <div class="conf-card"><div class="eyebrow">After it arrives</div><div class="h3" style="margin:10px 0 8px">Review it, earn $20.</div><p style="font-size:13.5px;color:var(--ink2)">We’ll text you 5 days after delivery. Add a photo and you could be featured at the next event.</p><button class="btn btn-line" style="margin-top:18px;height:46px" onclick="advanceOrder('${o.id}')">${o.demo>2?'Delivered ✓ — leave a review':'Simulate delivery (demo)'}</button></div>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-dark" href="#/shop">Continue shopping</a><a class="btn btn-line" href="#/events">See upcoming events</a></div>
+  </div></div>`;
+}
+function TrackLookup(){
+  return `<div class="wrap fade" style="max-width:640px;padding:100px 32px 130px">
+    <div class="eyebrow">Orders</div><h1 class="h2" style="margin:12px 0 30px">Track an order.</h1>
+    ${state.orders.length?`<div style="background:var(--paper);border-radius:var(--r);padding:8px 24px;margin-bottom:30px">${state.orders.map(o=>`<a href="#/order/${o.id}" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)"><span><b style="font-weight:500">${o.id}</b> · ${o.items.reduce((a,l)=>a+l.q,0)} item(s)</span><span>${money(o.total)} →</span></a>`).join('')}</div>`:`<p style="color:var(--muted);margin-bottom:24px">No orders on this device yet — place one through checkout to see the full flow.</p>`}
+    <div class="field"><label>Order number</label><input placeholder="EXQ-10421"></div><div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+    <button class="btn btn-dark" onclick="toast('Prototype: use an order placed on this device')">Find order</button>
+  </div>`;
+}
+
+function Events(){
+  return `<div class="wrap fade">
+    <div class="ev-hero"><div><div class="eyebrow">Live events</div><h1 class="h1" style="margin-top:18px;font-size:clamp(46px,6vw,92px)">Come see it<br><em class="it">in person.</em></h1></div>
+    <p style="color:var(--ink2);max-width:460px">Every Exchequere drop is unveiled live. RSVP to get a QR pass — scan it at the door for members-only pricing, then shop the same pieces online for 48 hours.</p></div>
+    <div class="ev-list">${EVENTS.map(e=>{const going=state.rsvps[e.id];return `<div class="ev"><div class="date"><b>${e.d}</b><span>${e.m}</span></div><div class="thumb">${PHOTO(e.img,e.title)}</div><div><div class="eyebrow" style="margin-bottom:8px">${e.type}</div><h3>${e.title}</h3><div class="where">${e.where} · ${e.time}</div></div><div class="cap">${e.cap}% of spots claimed<i><b style="width:${e.cap}%"></b></i></div><button class="btn ${going?'btn-line':'btn-dark'}" onclick="rsvp('${e.id}')">${going?'✓ View pass':'RSVP'}</button></div>`}).join('')}</div>
+    <section class="split dark" style="margin:110px 0;border-radius:var(--r);overflow:hidden">
+      <div class="copy"><div class="eyebrow">Host with us</div><h2 class="h2" style="margin:14px 0 18px">Bring a pop-up<br><em class="it">to your space.</em></h2><p class="muted" style="max-width:420px">Galleries, boutiques, hotels and private hosts — we bring the collection, the candle bar and the crowd.</p><button class="btn btn-light" style="margin-top:30px;align-self:flex-start" onclick="toast('Thanks — we’ll be in touch within 48h')">Enquire</button></div>
+      <div class="art">${PHOTO('7407956','Pop-up interior')}</div>
+    </section>
+  </div>`;
+}
+
+function Studio(){
+  const live=state.orders.reduce((a,o)=>a+o.total,0);
+  const rev=Math.round(18420+live), ord=126+state.orders.length;
+  const months=[['Jul',6.2],['Aug',7.8],['Sep',9.1],['Oct',11.4],['Nov',14.9],['Dec',rev/1000]];
+  const mx=Math.max(...months.map(m=>m[1]));
+  const recent=[...state.orders.map(o=>({id:o.id,who:o.name||'Guest',tot:o.total,st:o.demo>2?'Delivered':'New',src:'Online'})),{id:'EXQ-10418',who:'Maya R.',tot:482,st:'Shipped',src:'Event QR'},{id:'EXQ-10417',who:'Jordan T.',tot:68,st:'Delivered',src:'Instagram'},{id:'EXQ-10416',who:'Priya S.',tot:735,st:'Delivered',src:'Event QR'},{id:'EXQ-10415',who:'Elena V.',tot:240,st:'Shipped',src:'Referral'}].slice(0,6);
+  const totalRev=Object.values(state.reviews).flat().length;
+  return `<div class="wrap fade">
+    <div class="studio-h"><div><div class="eyebrow">Studio · owner view</div><h1 class="h2" style="margin-top:10px">Good morning. Drop 04 is moving.</h1></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-line" style="height:44px" onclick="toast('Review requests sent to 14 customers')">Send review requests</button><button class="btn btn-dark" style="height:44px" onclick="toast('Early-access email scheduled for Dec 12, 9am')">Schedule drop email</button></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Revenue · Dec</span><b>${money(rev)}</b><small>▲ 24% vs Nov</small></div>
+      <div class="kpi"><span>Orders</span><b>${ord}</b><small>▲ 31 from events</small></div>
+      <div class="kpi"><span>Verified reviews</span><b>${totalRev}</b><small>▲ from 0 at launch</small></div>
+      <div class="kpi"><span>Members</span><b>${(1284+(state.member?1:0)).toLocaleString()}</b><small>▲ 212 via event QR</small></div>
+    </div>
+    <div class="panels">
+      <div class="panel"><h4><span>Revenue, last 6 months ($k)</span><span>Drop 04 live</span></h4><div class="chart">${months.map(([m,v])=>`<div><span style="color:var(--ink);font-size:11.5px">${v.toFixed(1)}</span><i style="height:${v/mx*80}%"></i><span>${m}</span></div>`).join('')}</div></div>
+      <div class="panel"><h4><span>Event → online funnel</span><span>Launch night</span></h4><div class="funnel">${[['RSVPs',412,100],['Checked in (QR)',298,72],['Joined members',212,51],['Bought online in 48h',87,21],['Left a review',41,10]].map(([l,n,p])=>`<div><span>${l}</span><b style="font-weight:500">${n}</b></div><i><b style="width:${p}%"></b></i>`).join('')}</div></div>
+      <div class="panel" style="grid-column:1/-1"><h4><span>Recent orders</span><a class="link" style="letter-spacing:.1em" href="#/order">All orders</a></h4>
+        <table class="t"><thead><tr><th>Order</th><th>Customer</th><th>Source</th><th>Status</th><th style="text-align:right">Total</th></tr></thead><tbody>${recent.map(r=>`<tr><td>${r.id}</td><td>${esc(r.who)}</td><td>${r.src}</td><td><span class="pill ${r.st==='New'||r.st==='Shipped'?'amber':''}">${r.st}</span></td><td style="text-align:right">${money(r.tot)}</td></tr>`).join('')}</tbody></table></div>
+    </div>
+  </div>`;
+}
+function NotFound(){return `<div class="wrap empty" style="padding:140px 0"><h1 class="h2">Not found.</h1><a class="btn btn-dark" style="margin-top:24px" href="#/">Home</a></div>`}
+
+/* ---------- Bag ---------- */
+function addToBag(id,c,s,q){
+  const ex=state.cart.find(l=>l.id===id&&l.c===c&&l.s===s);
+  ex?ex.q+=q:state.cart.push({id,c,s,q}); save(); updateCount(); openBag();
+}
+function updateCount(){$('#bagCount').textContent=state.cart.reduce((a,l)=>a+l.q,0)}
+function drawBag(){
+  const t=totals(), left=Math.max(0,250-t.sub);
+  $('#drawer').innerHTML=`<div class="drawer-h"><div class="h3">Your bag <span style="font-size:15px;color:var(--muted);font-family:var(--sans)">(${state.cart.reduce((a,l)=>a+l.q,0)})</span></div><button class="x" onclick="closeAll()">×</button></div>
+  <div class="drawer-b">${state.cart.length?`<div style="padding:18px 0 6px"><div class="ship-bar">${left?`You’re <b>${money(left)}</b> from complimentary shipping`:'✦ You’ve unlocked complimentary shipping'}</div><div class="ship-track"><b style="width:${Math.min(100,t.sub/250*100)}%"></b></div></div>`+state.cart.map((l,i)=>{const p=P(l.id);return `<div class="line-item"><a class="ph" href="#/p/${p.id}" onclick="closeAll()">${art(p.shape,p.colors[l.c])}</a><div><div class="nm">${p.name}</div><div class="v">${p.colors[l.c].n} · ${l.s}</div><div class="mini-qty"><button onclick="chg(${i},-1)">−</button><span>${l.q}</span><button onclick="chg(${i},1)">+</button></div><a class="rm" onclick="chg(${i},-999)" style="cursor:pointer">Remove</a></div><div>${money(p.price*l.q)}</div></div>`}).join('')
+   +`<div style="padding:24px 0"><div class="eyebrow" style="margin-bottom:14px">Pairs well with</div>${(()=>{const p=P('n04-candle');return state.cart.some(l=>l.id===p.id)?'':`<div class="line-item" style="border:0;padding:0"><div class="ph">${art(p.shape,p.colors[0])}</div><div><div class="nm">${p.name}</div><div class="v">${money(p.price)}</div><button class="link" style="margin-top:10px" onclick="addToBag('${p.id}',0,'300g',1)">+ Add</button></div><div></div></div>`})()}</div>`
+   :`<div class="empty"><div class="h3">Your bag is empty.</div><p style="color:var(--muted);margin:10px 0 26px">Drop 04 is live — 40 pieces per batch.</p><a class="btn btn-dark" href="#/shop" onclick="closeAll()">Shop the drop</a></div>`}</div>
+  ${state.cart.length?`<div class="drawer-f"><div class="sum-row"><span>Subtotal</span><span>${money(t.sub)}</span></div><p style="font-size:12px;color:var(--muted);margin:4px 0 16px">Taxes and shipping calculated at checkout</p><a class="btn btn-dark btn-block" href="#/checkout" onclick="closeAll();co.step=1">Checkout — ${money(t.sub)}</a></div>`:''}`;
+}
+function chg(i,d){state.cart[i].q+=d;if(state.cart[i].q<=0)state.cart.splice(i,1);save();updateCount();drawBag();if(location.hash.startsWith('#/checkout'))render()}
+function openBag(){drawBag();$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+function closeAll(){['#drawer','#scrim','#modal'].forEach(s=>$(s).classList.remove('on'))}
+function openModal(html){$('#modal').innerHTML=html;$('#modal').classList.add('on');$('#scrim').classList.add('on')}
+
+/* ---------- Reviews ---------- */
+let rv={r:0,photo:0};
+function openReview(id){
+  const p=P(id);rv={r:0,photo:0};
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:start"><div><div class="eyebrow">Review · earn $20</div><div class="h3" style="margin-top:6px">${p.name}</div></div><button class="x" onclick="closeAll()">×</button></div>
+  <div class="star-pick" id="sp">${[1,2,3,4,5].map(n=>`<button onclick="rv.r=${n};document.querySelectorAll('#sp button').forEach((b,i)=>b.classList.toggle('on',i<${n}))">★</button>`).join('')}</div>
+  <div class="field"><label>Headline</label><input id="r-t" placeholder="Sum it up in a few words"></div>
+  <div class="field"><label>Your review</label><textarea id="r-b" placeholder="How does it look and feel in your space?"></textarea></div>
+  <div class="row2"><div class="field"><label>Name</label><input id="r-n" value="${esc(co.name)}" placeholder="First name, last initial"></div><div class="field"><label>City</label><input id="r-c" value="${esc(co.city?co.city+', '+co.state:'')}" placeholder="City, State"></div></div>
+  <div class="field"><label>Add a photo</label><div style="display:flex;gap:10px">${p.colors.map((c,i)=>`<button class="ph-pick" onclick="rv.photo=${i+1};document.querySelectorAll('.ph-pick').forEach((b,j)=>b.style.outline=j===${i}?'2px solid var(--ink)':'none')" style="width:64px;height:64px;border-radius:2px;overflow:hidden;outline-offset:2px">${art(p.shape,c,2)}</button>`).join('')}<span style="font-size:12px;color:var(--muted);align-self:center">Demo: tap one to attach</span></div></div>
+  <button class="btn btn-dark btn-block" onclick="submitReview('${id}')">Post review</button>`);
+}
+function submitReview(id){
+  const t=$('#r-t').value.trim(),b=$('#r-b').value.trim(),n=$('#r-n').value.trim()||'Verified owner';
+  if(!rv.r){toast('Tap a star rating first');return} if(!b){toast('Add a few words about it');return}
+  state.reviews[id].unshift({n,city:$('#r-c').value.trim()||'United States',r:rv.r,t:t||'Love it',b,d:'Just now',v:true,mine:true,fresh:true,photo:rv.photo});
+  save();closeAll();go('#/p/'+id);setTimeout(()=>{document.getElementById('reviews')?.scrollIntoView({behavior:'smooth'});state.reviews[id][0].fresh=false},120);
+  toast('✓ Review posted — $20 credit added to your account');
+}
+
+/* ---------- Checkout actions ---------- */
+function coNext(){
+  const f={email:'#f-email',name:'#f-name',addr:'#f-addr',city:'#f-city',zip:'#f-zip'};let ok=true;
+  for(const k in f){const el=$(f[k]);co[k]=el.value.trim();const bad=!co[k]||(k==='email'&&!/^\S+@\S+\.\S+$/.test(co[k]));el.parentElement.classList.toggle('err',bad);if(bad)ok=false}
+  co.state=$('#f-state').value;
+  if(!ok){toast('Please complete the highlighted fields');return}
+  co.step=2;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function fastPay(){co.email=co.email||'maya@example.com';co.name=co.name||'Maya Reyes';co.addr=co.addr||'221 Main St';co.city=co.city||'Cottonwood';co.zip=co.zip||'86326';co.step=3;render();toast('Express details filled from wallet')}
+function applyPromo(){const v=$('#promo').value.trim();co.promo=v;if(/^circle10$/i.test(v)){co.disc=.1;toast('✓ CIRCLE10 applied — 10% off')}else{co.disc=0;toast('That code isn’t valid')}render()}
+function placeOrder(){
+  const b=$('#payBtn');b.classList.add('loading');
+  setTimeout(()=>{const t=totals();const id='EXQ-'+(10420+state.orders.length+1);
+    state.orders.unshift({id,at:Date.now(),items:state.cart.map(l=>({...l})),total:t.total,ship:co.ship,name:co.name,email:co.email,demo:0});
+    state.cart=[];co.step=1;co.disc=0;co.promo='';save();updateCount();go('#/order/'+id);window.scrollTo(0,0)},1500);
+}
+function advanceOrder(id){const o=state.orders.find(x=>x.id===id);if(!o)return;if(o.demo>2){openReview(o.items[0].id);return}o.demo=3;save();render();toast('✓ Delivered — review it now to earn $20')}
+
+/* ---------- Events / members ---------- */
+function rsvp(id){
+  const e=EVENTS.find(x=>x.id===id);state.rsvps[id]=true;save();if(location.hash.includes('events'))render();
+  const code=`EXQ-PASS-${id.toUpperCase()}-${Math.random().toString(36).slice(2,7).toUpperCase()}`;
+  openModal(`<div style="display:flex;justify-content:space-between;align-items:start"><div><div class="eyebrow">You’re on the list</div><div class="h3" style="margin-top:6px">${e.title}</div></div><button class="x" onclick="closeAll()">×</button></div>
+  <p style="color:var(--ink2);margin-top:10px;font-size:14px">${e.where} · ${e.m} ${e.d}, ${e.time}</p>
+  <div class="pass"><div style="position:relative"><div class="eyebrow" style="color:#A79D8E">Event pass</div><div class="serif" style="font-size:28px;line-height:1.1;margin:8px 0 12px">Admit one<br>+ member pricing</div><div style="font-size:11px;letter-spacing:.14em;color:#A79D8E">${code}</div></div><div class="qr" id="qr"></div></div>
+  <p style="font-size:12.5px;color:var(--muted);margin:16px 0 20px">Scan at the door. Your QR also unlocks the drop online for 48 hours after the event.</p>
+  <div class="row2"><button class="btn btn-dark" onclick="toast('Added to Apple Wallet (demo)')">Add to Wallet</button><button class="btn btn-line" onclick="toast('Calendar invite downloaded (demo)')">Add to calendar</button></div>`);
+  const q=$('#qr');
+  try{new QRCode(q,{text:'https://exchequere.com/pass/'+code,width:112,height:112,colorDark:'#15130F',colorLight:'#ffffff'})}catch(err){q.innerHTML='<div style="font-size:11px;color:#333;text-align:center">QR<br>'+code.slice(-5)+'</div>'}
+}
+function joinList(f){state.member=true;save();f.innerHTML='<p style="padding:14px 0;width:100%;text-align:center">✦ Welcome to the Circle — check your inbox for early access.</p>'}
+
+/* ---------- Router ---------- */
+function go(h){if(location.hash===h)render();else location.hash=h}
+let lastPid=null;
+function render(){
+  const h=location.hash.slice(1)||'/'; const [path,qs]=h.split('?'); const q=new URLSearchParams(qs||''); const parts=path.split('/').filter(Boolean);
+  let r=parts[0]||'';if(r.startsWith('#'))r='';
+  if(r==='p'&&parts[1]!==lastPid){pdp={c:0,s:0,q:1,v:0};lastPid=parts[1]}
+  let html;
+  if(r==='')html=Home();else if(r==='shop')html=Shop(q);else if(r==='p')html=Product(parts[1]);else if(r==='checkout')html=Checkout();
+  else if(r==='order')html=parts[1]?Confirmation(parts[1]):TrackLookup();else if(r==='events')html=Events();else if(r==='studio')html=Studio();else html=NotFound();
+  uid=0; app.innerHTML=html;
+  document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  $('#mnav').classList.remove('on');
+  document.querySelector('footer').style.display=r==='checkout'?'none':'';
+}
+window.addEventListener('hashchange',e=>{
+  const h=location.hash; const anchor=h.startsWith('#/#')?h.slice(3):null;
+  const fromHome=(new URL(e.oldURL).hash||'#/').match(/^#\/(#|$)/);
+  if(!(anchor&&fromHome))render();
+  if(anchor)setTimeout(()=>document.getElementById(anchor)?.scrollIntoView({behavior:'smooth'}),60);else window.scrollTo(0,0);
+});
+if(location.hash.startsWith('#/#'))setTimeout(()=>document.getElementById(location.hash.slice(3))?.scrollIntoView(),200);
+window.addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>10),{passive:true});
+$('#bagBtn').onclick=openBag; $('#scrim').onclick=closeAll;
+$('#burger').onclick=()=>$('#mnav').classList.toggle('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+updateCount(); render();
+</script>
+</body>
+</html>
